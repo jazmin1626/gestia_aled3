@@ -1,0 +1,129 @@
+<section class="implementation">
+
+  <div class="implementation-header">
+
+    <h1>¿Cómo funciona Gestia?</h1>
+
+    <p>
+      Gestia fue desarrollada utilizando Angular para el frontend y una
+      arquitectura basada en servicios para la gestión de la información.
+      El sistema permite visualizar productos, administrar usuarios y
+      controlar el acceso mediante autenticación y roles, garantizando una
+      experiencia segura, organizada y escalable.
+    </p>
+
+  </div>
+
+  <div class="implementation-content">
+
+    <article class="implementation-block">
+
+      <h2>
+        <i class="bi bi-box-seam"></i>
+        Visualización de Productos
+      </h2>
+
+      <p>
+        Los productos son obtenidos dinámicamente desde la base de datos y
+        presentados mediante una interfaz moderna e intuitiva. Cada producto
+        muestra información relevante como nombre, descripción, categoría,
+        precio e imagen asociada.
+      </p>
+
+      <p>
+        Esta implementación permite mantener el catálogo actualizado en tiempo
+        real, facilitando tanto la consulta por parte de los usuarios como la
+        administración de la información dentro del sistema.
+      </p>
+
+    </article>
+
+    <article class="implementation-block">
+
+      <h2>
+        <i class="bi bi-shield-lock"></i>
+        Sistema de Autenticación
+      </h2>
+
+      <p>
+        El acceso al sistema se realiza mediante un proceso de autenticación
+        basado en credenciales. Durante el inicio de sesión se validan los
+        datos ingresados por el usuario para garantizar un acceso seguro a la
+        aplicación.
+      </p>
+
+      <p>
+        Una vez autenticado, el sistema identifica el rol asociado a la cuenta
+        y redirige automáticamente al entorno correspondiente según los
+        permisos asignados.
+      </p>
+
+    </article>
+
+  </div>
+
+  <div class="roles-section">
+
+    <h2>Control de Acceso por Roles</h2>
+
+    <p class="roles-description">
+      La aplicación implementa un esquema de permisos basado en roles,
+      permitiendo ofrecer funcionalidades específicas según el tipo de usuario
+      que accede al sistema.
+    </p>
+
+    <div class="roles-grid">
+
+      <article class="role-card">
+
+        <div class="role-icon">
+          <i class="bi bi-person-workspace"></i>
+        </div>
+
+        <h3>Empleado</h3>
+
+        <p>
+          Accede a una interfaz simplificada orientada a las tareas operativas
+          diarias. Dispone únicamente de las funcionalidades necesarias para el
+          desarrollo de sus actividades dentro de la organización.
+        </p>
+
+      </article>
+
+      <article class="role-card">
+
+        <div class="role-icon">
+          <i class="bi bi-box-arrow-in-right"></i>
+        </div>
+
+        <h3>Inicio de Sesión</h3>
+
+        <p>
+          Actúa como punto de acceso al sistema. Durante este proceso se
+          verifican las credenciales ingresadas y se determina el rol del
+          usuario para aplicar los permisos correspondientes.
+        </p>
+
+      </article>
+
+      <article class="role-card">
+
+        <div class="role-icon">
+          <i class="bi bi-gear"></i>
+        </div>
+
+        <h3>Administrador</h3>
+
+        <p>
+          Dispone de acceso completo a las funcionalidades de gestión,
+          incluyendo administración de productos, usuarios y configuración
+          general del sistema.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>

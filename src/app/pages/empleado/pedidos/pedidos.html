@@ -1,0 +1,86 @@
+<section class="pedidos">
+
+  <div class="header">
+
+    <div>
+      <h1>Mis pedidos</h1>
+      <p>Consultá el estado e historial de tus pedidos.</p>
+    </div>
+
+  </div>
+
+  <div class="cards">
+
+    @for (pedido of pedidosFiltrados; track pedido.id) {
+
+      <div class="pedido-card">
+
+        <div class="card-header">
+
+          <div>
+
+            <h2>
+              Pedido
+              <span>#{{ pedido.id }}</span>
+            </h2>
+
+            <small>{{ pedido.fecha }}</small>
+
+          </div>
+
+          <span
+            class="estado"
+            [class.aceptado]="pedido.estado === 'Aceptado'"
+            [class.rechazado]="pedido.estado === 'Rechazado'"
+            [class.pendiente]="pedido.estado === 'Pendiente'"
+            [class.listo]="pedido.estado === 'Listo'"
+            [class.preparacion]="pedido.estado === 'En Preparación'"
+            [class.entregado]="pedido.estado === 'Entregado'"
+          >
+            {{ pedido.estado }}
+          </span>
+
+        </div>
+
+        <div class="productos-preview">
+
+          <h3>
+            <i class="bi bi-box-seam"></i>
+            Productos
+          </h3>
+
+          @for (producto of pedido.productos; track producto.nombre) {
+
+            <div class="producto-item">
+
+              <span>{{ producto.nombre }}</span>
+
+              <span class="cantidad">
+                x{{ producto.cantidad }}
+              </span>
+
+            </div>
+
+          }
+
+        </div>
+
+        <div class="card-footer">
+
+          <div class="pedido-info">
+            {{ pedido.productos.length }} producto(s)
+          </div>
+
+          <strong>
+            ${{ pedido.total }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

@@ -1,0 +1,180 @@
+$primary: #300006;
+$primary-light: #4d0009;
+$card: #ffffff;
+$text: #1e293b;
+$text-light: #64748b;
+$border: #e2e8f0;
+$radius: 18px;
+$transition: .25s ease;
+
+.login-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem;
+  background: $card;
+  border-radius: $radius;
+  border: 1px solid rgba($primary, .08);
+  box-shadow: 0 10px 40px rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-header {
+  text-align: center;
+}
+
+.login-logo {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1rem;
+  border-radius: 20px;
+  background: rgba($primary, .08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  i {
+    font-size: 2rem;
+    color: $primary;
+  }
+}
+
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $text;
+}
+
+.login-subtitle {
+  margin-top: .5rem;
+  color: $text-light;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: .3rem;
+  button {
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: $transition;
+    color: $text-light;
+    &.active {
+      background: $primary;
+      color: white;
+    }
+  }
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  label {
+    font-size: .95rem;
+    font-weight: 600;
+    color: $text;
+  }
+  input {
+    height: 52px;
+    padding: 0 1rem;
+    border-radius: 14px;
+    border: 1px solid $border;
+    outline: none;
+    transition: $transition;
+    &:focus {
+      border-color: $primary;
+      box-shadow:
+        0 0 0 4px rgba($primary, .1);
+    }
+  }
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.role-card {
+  height: 90px;
+  border: 1px solid $border;
+  border-radius: 16px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+  transition: $transition;
+  i {
+    font-size: 1.6rem;
+    color: $primary;
+  }
+  span {
+    font-weight: 600;
+    color: $text;
+  }
+  &:hover {
+    transform: translateY(-2px);
+    border-color: $primary;
+  }
+  &.active {
+    background: rgba($primary, .06);
+    border-color: $primary;
+  }
+}
+
+.primary-btn {
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: $primary;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  &:hover:not(:disabled) {
+    background: $primary-light;
+  }
+  &:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+}
+
+.error-message {
+  font-size: .9rem;
+  color: #dc2626;
+  text-align: center;
+  font-weight: 500;
+}
+
+.success-message {
+  font-size: .9rem;
+  color: #16a34a;
+  text-align: center;
+  font-weight: 500;
+}

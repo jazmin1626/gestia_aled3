@@ -1,0 +1,206 @@
+<section class="contact-section">
+
+  <!-- INFO DE CONTACTO -->
+  <aside class="contact-info">
+
+    <!-- DIRECCIÓN -->
+    <div class="info-item">
+      <div class="info-icon">
+        <i class="bi bi-geo-alt-fill"></i>
+      </div>
+      <span class="info-text">Av. Corrientes 1234, CABA, Argentina</span>
+    </div>
+
+    <!-- TELÉFONO -->
+    <div class="info-item">
+      <div class="info-icon">
+        <i class="bi bi-telephone-fill"></i>
+      </div>
+      <span class="info-text">+54 11 1234-5678</span>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="info-item">
+      <div class="info-icon">
+        <i class="bi bi-envelope-fill"></i>
+      </div>
+      <span class="info-text">gestiasoporte@gmail.com</span>
+    </div>
+
+    <!-- HORARIOS -->
+    <div class="info-item">
+      <div class="info-icon">
+        <i class="bi bi-clock-fill"></i>
+      </div>
+      <span class="info-text">Lun - Vie | 9:00 a 18:00 hs</span>
+    </div>
+
+  </aside>
+
+  <!-- FORMULARIO -->
+  <section class="contact-card">
+
+    <!-- SUCCESS -->
+    @if (enviado()) {
+      <div class="alert success-alert">¡Consulta enviada con éxito! Te responderemos a la brevedad.</div>
+      <button routerLink="/home" class="back-btn">Volver a Home</button>
+    }
+
+    <!-- ERROR -->
+    @if (error()) {
+      <div class="alert error-alert">Hubo un error al enviar. Intenta nuevamente.</div>
+    }
+
+    <!-- FORM -->
+    @if (!enviado()) {
+
+      <form
+        #formContacto="ngForm"
+        (ngSubmit)="enviarConsulta($event)">
+
+        <!-- NOMBRE -->
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input
+            type="text"
+            name="user_name"
+            class="form-control"
+            placeholder="Ingresá tu nombre"
+            autocomplete="given-name"
+            required
+            minlength="3"
+            ngModel
+            #nombre="ngModel"
+          >
+
+          @if (nombre.invalid && nombre.touched) {
+            <div class="error-message">
+              @if (nombre.errors?.['required']) {
+                <small>El nombre es obligatorio</small>
+              }
+              @if (nombre.errors?.['minlength']) {
+                <small>Mínimo 3 caracteres</small>
+              }
+            </div>
+          }
+
+        </div>
+
+        <!-- APELLIDO -->
+        <div class="form-group">
+          <label class="form-label">Apellido</label>
+          <input
+            type="text"
+            name="user_apellido"
+            class="form-control"
+            placeholder="Ingresá tu apellido"
+            autocomplete="family-name"
+            required
+            ngModel
+            #apellido="ngModel"
+          >
+
+          @if (apellido.invalid && apellido.touched) {
+            <div class="error-message">
+              <small>El apellido es obligatorio</small>
+            </div>
+          }
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            placeholder="correo@ejemplo.com"
+            autocomplete="email"
+            inputmode="email"
+            required
+            email
+            ngModel
+            #email="ngModel"
+          >
+
+          @if (email.invalid && email.touched) {
+            <div class="error-message">
+              @if (email.errors?.['required']) {
+                <small>El email es obligatorio</small>
+              }
+              @if (email.errors?.['email']) {
+                <small>Formato de email inválido</small>
+              }
+            </div>
+          }
+
+        </div>
+
+        <!-- ASUNTO -->
+        <div class="form-group">
+          <label class="form-label">Asunto</label>
+          <input
+            type="text"
+            name="asunto"
+            class="form-control"
+            placeholder="Escribí el asunto"
+            autocomplete="off"
+            required
+            ngModel
+            #asunto="ngModel"
+          >
+
+          @if (asunto.invalid && asunto.touched) {
+            <div class="error-message">
+              <small>El asunto es obligatorio</small>
+            </div>
+          }
+          
+        </div>
+
+        <!-- MENSAJE -->
+        <div class="form-group">
+          <label class="form-label">Mensaje</label>
+          <textarea
+            name="message"
+            rows="5"
+            class="form-control textarea-control"
+            placeholder="Contanos en qué podemos ayudarte"
+            autocomplete="off"
+            required
+            minlength="10"
+            ngModel
+            #mensaje="ngModel">
+          </textarea>
+
+          @if (mensaje.invalid && mensaje.touched) {
+            <div class="error-message">
+              @if (mensaje.errors?.['required']) {
+                <small>El mensaje es obligatorio</small>
+              }
+              @if (mensaje.errors?.['minlength']) {
+                <small>El mensaje debe tener mínimo 10 caracteres</small>
+              }
+            </div>
+          }
+
+        </div>
+
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="formContacto.invalid || cargando()">
+
+          {{ cargando() ? 'Enviando...' : 'Consultar' }}
+
+        </button>
+
+      </form>
+
+    }
+
+  </section>
+
+</section>

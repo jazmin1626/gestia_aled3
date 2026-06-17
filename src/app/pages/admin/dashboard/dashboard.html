@@ -1,0 +1,135 @@
+<section class="admin-section">
+
+  <!-- HEADER -->
+  <div class="admin-header">
+
+    <div>
+      <h1 class="admin-title">Panel Administrativo</h1>
+      <p class="admin-subtitle">Métricas generales y estado operativo de Gestia</p>
+    </div>
+
+  </div>
+
+  <!-- MÉTRICAS -->
+  <div class="metrics-grid">
+
+    <!-- PEDIDOS -->
+    <div class="metric-card">
+
+      <div class="metric-icon blue">
+        <i class="bi bi-bag-check-fill"></i>
+      </div>
+
+      <div class="metric-info">
+        <span>Total pedidos</span>
+        <h2>{{ totalPedidos }}</h2>
+      </div>
+
+    </div>
+
+    <!-- INGRESOS -->
+    <div class="metric-card">
+
+      <div class="metric-icon green">
+        <i class="bi bi-currency-dollar"></i>
+      </div>
+
+      <div class="metric-info">
+        <span>Ingresos</span>
+        <h2>${{ ingresosTotales }}</h2>
+      </div>
+
+    </div>
+
+    <!-- ACTIVOS -->
+    <div class="metric-card">
+
+      <div class="metric-icon orange">
+        <i class="bi bi-clipboard-data-fill"></i>
+      </div>
+
+      <div class="metric-info">
+        <span>Pedidos activos</span>
+        <h2>{{ pedidosActivos }}</h2>
+      </div>
+
+    </div>
+
+    <!-- ENTREGADOS -->
+    <div class="metric-card">
+
+      <div class="metric-icon purple">
+        <i class="bi bi-truck"></i>
+      </div>
+
+      <div class="metric-info">
+        <span>Entregados</span>
+        <h2>{{ pedidosEntregados }}</h2>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="summary-grid">
+
+    <!-- ESTADOS -->
+    <div class="summary-card">
+
+      <div class="card-header">
+        <h3>Estado de pedidos</h3>
+      </div>
+
+      <div class="status-list">
+
+        <div class="status-item">
+          <span>Pendientes</span>
+          <strong>{{ pendientes }}</strong>
+        </div>
+
+        <div class="status-item">
+          <span>En preparación</span>
+          <strong>{{ preparando }}</strong>
+        </div>
+
+        <div class="status-item">
+          <span>Entregados</span>
+          <strong>{{ entregados }}</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ACTIVIDAD -->
+    <div class="summary-card">
+
+      <div class="card-header">
+        <h3>Actividad reciente</h3>
+      </div>
+
+      <div class="activity-list">
+
+        <div class="activity-item">
+          <i class="bi bi-check-circle-fill"></i>
+          <span>Pedidos procesados correctamente</span>
+        </div>
+
+        <div class="activity-item">
+          <i class="bi bi-clock-fill"></i>
+          <span>Actualizaciones en tiempo real</span>
+        </div>
+
+        <div class="activity-item">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Sistema operativo estable</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

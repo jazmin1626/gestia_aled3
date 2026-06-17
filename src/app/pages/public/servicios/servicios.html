@@ -1,0 +1,139 @@
+<!-- =========================================
+     MODAL
+========================================= -->
+@if (servicioSeleccionado) {
+
+  <div class="service-modal-overlay" (click)="cerrarModal()">
+
+    <div class="service-modal" (click)="$event.stopPropagation()">
+
+      <!-- CLOSE -->
+      <button
+        class="service-modal-close"
+        type="button"
+        (click)="cerrarModal()"
+        aria-label="Cerrar modal"
+      >
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+      <!-- ICON -->
+      <div class="service-modal-icon">
+        <div class="service-icon-circle">
+          <i [class]="servicioSeleccionado.icono"></i>
+        </div>
+      </div>
+
+      <!-- TITLE -->
+      <h3 class="service-modal-title">{{ servicioSeleccionado.titulo }}</h3>
+
+      <!-- DESCRIPTION -->
+      <p class="service-modal-description">{{ servicioSeleccionado.detalle }}</p>
+
+      <!-- FEATURES -->
+      <div class="service-modal-section">
+
+        <h4 class="service-modal-subtitle">Características</h4>
+        <ul class="service-modal-list">
+
+          @for (
+            item of servicioSeleccionado.caracteristicas;
+            track item
+          ) {
+            <li class="service-modal-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>{{ item }}</span>
+            </li>
+          }
+
+        </ul>
+
+      </div>
+
+      <!-- INFO -->
+      <div class="service-modal-info">
+
+        <div class="service-modal-box">
+          <span class="service-modal-label">Precio</span>
+          <span class="service-modal-value">{{ servicioSeleccionado.precio }}</span>
+        </div>
+        <div class="service-modal-box">
+          <span class="service-modal-label">Duración</span>
+          <span class="service-modal-value">{{ servicioSeleccionado.duracion }}</span>
+        </div>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        class="btn btn-gestia-outline w-100 mt-4"
+        type="button"
+        (click)="cerrarModal()"
+      >
+        Cerrar
+      </button>
+
+    </div>
+
+  </div>
+
+}
+
+<!-- =========================================
+     SERVICES GRID
+========================================= -->
+<section id="servicios-lista" class="services-grid-section">
+
+  <div class="container">
+
+    <!-- SECTION HEADER -->
+    <div class="section-heading">
+      <h2 class="section-title">¿Qué incluye Gestia?</h2>
+      <p class="section-description">Explorá los servicios disponibles y descubrí cómo optimizar tu operación comercial.</p>
+    </div>
+
+    <!-- GRID -->
+    <div class="row g-4">
+
+      @for (
+        servicio of servicios;
+        track servicio.titulo
+      ) {
+
+        <div class="col-md-6 col-xl-4">
+
+          <article
+            class="service-card"
+            (click)="abrirModal(servicio)"
+          >
+
+            <!-- ICON -->
+            <div class="service-card-icon">
+              <div class="service-icon-circle">
+                <i [class]="servicio.icono"></i>
+              </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="service-card-content">
+              <h3 class="service-card-title">{{ servicio.titulo }}</h3>
+              <p class="service-card-description">{{ servicio.descripcion }}</p>
+            </div>
+
+            <!-- ACTION -->
+            <div class="service-card-action">
+              <span>Ver detalles</span>
+              <i class="bi bi-arrow-right"></i>
+            </div>
+
+          </article>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

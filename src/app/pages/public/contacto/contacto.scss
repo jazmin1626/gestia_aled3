@@ -1,0 +1,295 @@
+/* =========================================
+   VARIABLES
+========================================= */
+$primary-color: #300006;
+$primary-hover: #4a0009;
+$primary-light: #f5e7ea;
+$success-bg: #e8f7ee;
+$success-text: #166534;
+$success-border: #b7e4c7;
+$error-bg: #fdecec;
+$error-text: #b42318;
+$error-border: #f5b5b5;
+$border-color: #d1d5db;
+$text-color: #4b5563;
+$shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+$transition: 0.25s ease;
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+.contact-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   CONTACT INFO
+========================================= */
+.contact-info {
+  width: 100%;
+  max-width: 320px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-icon {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: $primary-light;
+  color: $primary-color;
+  font-size: 1.5rem;
+}
+
+.info-text {
+  color: $text-color;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+.contact-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+  border-radius: 24px;
+  background-color: white;
+  box-shadow: $shadow;
+}
+
+/* =========================================
+   FORM
+========================================= */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  background-color: #f9fafb;
+  transition:
+    border-color $transition,
+    box-shadow $transition,
+    background-color $transition;
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(48, 0, 6, 0.10);
+  }
+}
+
+.textarea-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+.error-message {
+  margin-top: 0.45rem;
+  color: #dc3545;
+  font-size: 0.88rem;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.submit-btn,
+.back-btn {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  border-radius: 14px;
+  background-color: $primary-color;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform $transition,
+    background-color $transition;
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background-color: $primary-hover;
+  }
+}
+
+.submit-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.back-btn {
+  margin-top: 0.75rem;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+.alert {
+  padding: 1.2rem;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.success-alert {
+  background-color: $success-bg;
+  color: $success-text;
+  border: 1px solid $success-border;
+}
+
+.error-alert {
+  background-color: $error-bg;
+  color: $error-text;
+  border: 1px solid $error-border;
+}
+
+/* =========================================
+   SCROLL BUTTONS
+========================================= */
+.scroll-arrow,
+.scroll-arrow-up {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    transform $transition,
+    background-color $transition,
+    border-color $transition;
+}
+
+/* DOWN */
+.scroll-arrow {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 1000;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background-color: $primary-color;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  animation: bounce-down 2s infinite;
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
+/* UP */
+.scroll-arrow-up {
+  border: 2px solid $primary-color;
+  background-color: transparent;
+  animation: bounce-up 2s infinite;
+  &:hover {
+    background-color: $primary-light;
+  }
+}
+
+/* ICONS */
+.arrow-icon,
+.arrow-icon-up {
+  font-size: 2.2rem;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.arrow-icon {
+  color: white;
+}
+
+.arrow-icon-up {
+  color: $primary-color;
+}
+
+/* ICON HOVER */
+.scroll-arrow:hover .arrow-icon {
+  transform: translateY(3px);
+}
+
+.scroll-arrow-up:hover .arrow-icon-up {
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+@keyframes bounce-down {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes bounce-up {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 900px) {
+  .contact-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+  .contact-info,
+  .contact-card {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-section {
+    padding: 3rem 1rem;
+  }
+  .contact-card {
+    padding: 1.5rem;
+  }
+  .info-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,88 @@
+<!-- FILTERS -->
+<section id="filters" class="products-filters">
+
+  <div class="container">
+
+    <div class="filters-wrapper">
+
+      @for (category of categories; track category) {
+
+        <button
+          class="btn btn-sm px-4"
+          [class.btn-gestia]="selectedCategory === category"
+          [class.btn-gestia-outline]="selectedCategory !== category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section id="products-grid" class="products-grid">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      @for (producto of filteredProductos; track producto.nombre) {
+
+        <div class="col-sm-6 col-lg-4">
+          <article class="product-card">
+
+            <!-- IMAGE -->
+            <div class="product-image-wrapper">
+              <img [src]="producto.imagen" [alt]="producto.nombre" class="product-image">
+            </div>
+
+            <!-- CONTENT -->
+            <div class="product-content">
+
+              <span class="product-category">{{ producto.categoria }}</span>
+              <h3 class="product-title">{{ producto.nombre }}</h3>
+              <p class="product-description">{{ producto.descripcion }}</p>
+
+              <!-- FOOTER -->
+              <div class="product-footer">
+                <span class="product-price">${{ producto.precio }}</span>
+                <button class="btn btn-gestia btn-sm px-4" (click)="agregarAlCarrito()">Comprar</button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      }
+
+      @empty {
+        <div class="empty-products">
+          <p>No hay productos en esta categoría.</p>
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+  <div id="carritoToast" class="toast text-bg-black border-1" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">✅ Producto agregado al carrito</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+
+</div>

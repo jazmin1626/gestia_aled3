@@ -1,0 +1,148 @@
+<section class="login-section">
+
+  <div class="login-card">
+
+    <!-- HEADER -->
+    <div class="login-header">
+
+      <div class="login-logo">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+
+      <h1 class="login-title">Gestia</h1>
+      <p class="login-subtitle">Plataforma de gestión comercial</p>
+
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+
+      <button
+        [class.active]="mode === 'login'"
+        (click)="changeMode('login')">
+        Ingresar
+      </button>
+
+      <button
+        [class.active]="mode === 'recovery'"
+        (click)="changeMode('recovery')">
+        Recuperar
+      </button>
+
+    </div>
+
+    <!-- LOGIN -->
+    @if (mode === 'login') {
+
+      <div class="form-container">
+
+        <div class="input-group">
+
+          <label>Usuario</label>
+          <input
+            type="text"
+            placeholder="Ingresá tu usuario"
+            [(ngModel)]="loginData.username"
+            (input)="clearMessages()">
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Contraseña</label>
+          <input
+            type="password"
+            placeholder="Ingresá tu contraseña"
+            [(ngModel)]="loginData.password"
+            (input)="clearMessages()">
+
+        </div>
+
+        <!-- ROLES -->
+        <div class="roles-grid">
+
+          <!-- ADMIN -->
+          <button
+            type="button"
+            class="role-card"
+            [class.active]="selectedRole === 'admin'"
+            (click)="selectRole('admin')">
+
+            <i class="bi bi-person-workspace"></i>
+
+            <span>Administrador</span>
+
+          </button>
+
+          <!-- EMPLEADO -->
+          <button
+            type="button"
+            class="role-card"
+            [class.active]="selectedRole === 'empleado'"
+            (click)="selectRole('empleado')">
+
+            <i class="bi bi-person-badge-fill"></i>
+
+            <span>Empleado</span>
+
+          </button>
+
+        </div>
+
+        @if (errorMessage) {
+
+          <p class="error-message">
+            {{ errorMessage }}
+          </p>
+
+        }
+
+        <button
+          class="primary-btn"
+          [disabled]="!canLogin"
+          (click)="login()">
+          Ingresar
+        </button>
+
+      </div>
+
+    }
+
+    <!-- RECOVERY -->
+    @if (mode === 'recovery') {
+
+      <div class="form-container">
+
+        <div class="input-group">
+
+          <label>Email o usuario</label>
+          <input
+            type="text"
+            placeholder="Ingresá tu email o usuario"
+            [(ngModel)]="recoveryValue">
+
+        </div>
+
+
+        @if (successMessage) {
+
+          <p class="success-message">
+            {{ successMessage }}
+          </p>
+
+        }
+
+
+        <button
+          class="primary-btn"
+          (click)="recoverPassword()">
+          Recuperar acceso
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
